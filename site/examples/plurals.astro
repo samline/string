@@ -32,7 +32,7 @@ const rows = [
 
 <script>
   import { pluralize, type PluralForms, type PluralizeOptions } from '@samline/string'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('plurals', stage => {
     const forms: Record<string, [PluralForms, PluralizeOptions]> = {
@@ -55,5 +55,9 @@ const rows = [
     }
     amount.addEventListener('input', update)
     update()
+  }, {
+    'No files': root => fill(root, 'input', '0'),
+    'One file': root => fill(root, 'input', '1'),
+    'Twenty-two': root => fill(root, 'input', '22'),
   })
 </script>

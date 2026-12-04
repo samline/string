@@ -19,7 +19,7 @@ import './_shared.css'
 
 <script>
   import { string } from '@samline/string/vanilla'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('slug', stage => {
     const root = stage.querySelector<HTMLElement>('[data-preview="slug"]')!
@@ -36,5 +36,8 @@ import './_shared.css'
     slug.addEventListener('input', show)
     show()
     return controller
+  }, {
+    'Accents': root => fill(root, '#preview-title', 'Ñandú y crème brûlée'),
+    'Edited slug': root => fill(root, '#preview-slug', 'my-own-slug'),
   })
 </script>

@@ -20,7 +20,7 @@ import './_shared.css'
 
 <script>
   import { autoCopy, autoCount, autoFit, autoString } from '@samline/string/vanilla'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('profile', stage => {
     const scope = stage.querySelector<HTMLElement>('[data-preview="profile"]')!
@@ -30,5 +30,8 @@ import './_shared.css'
       autoCount({ scope }),
       autoCopy({ scope }),
     ]
+  }, {
+    'Near the limit': root =>
+      fill(root, 'textarea', 'Designs accessible interfaces, writes about typography and teaches workshops'),
   })
 </script>

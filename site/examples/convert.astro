@@ -12,7 +12,7 @@ import './_shared.css'
 
 <script>
   import { CONVERSIONS, convert, isConversion } from '@samline/string'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('convert', stage => {
     const root = stage.querySelector<HTMLElement>('[data-preview="convert"]')!
@@ -31,5 +31,8 @@ import './_shared.css'
     input.addEventListener('input', update)
     select.addEventListener('change', update)
     update()
+  }, {
+    'Snake case': root => fill(root, 'select', 'snake'),
+    'Constant case': root => fill(root, 'select', 'constant'),
   })
 </script>

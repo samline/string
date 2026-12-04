@@ -19,10 +19,13 @@ import './_shared.css'
 
 <script>
   import { string } from '@samline/string/vanilla'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('unique', stage => {
     const controller = string(stage.querySelectorAll('[data-preview="unique"] [data-string]'))
     return controller
+  }, {
+    'Greek': root => fill(root, '#preview-post-title', 'Καλημέρα κόσμε'),
+    'Taken title': root => fill(root, '#preview-post-title', 'Hello World'),
   })
 </script>

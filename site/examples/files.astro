@@ -24,7 +24,7 @@ import './_shared.css'
 
 <script>
   import { compareNatural } from '@samline/string'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('files', stage => {
     const root = stage.querySelector<HTMLElement>('[data-preview="files"]')!
@@ -55,5 +55,11 @@ import './_shared.css'
       update()
     })
     update()
+  }, {
+    'Add report 3': root => root.querySelector('form')!.requestSubmit(),
+    'Add report 20': root => {
+      fill(root, 'input', 'report 20.pdf')
+      root.querySelector('form')!.requestSubmit()
+    },
   })
 </script>

@@ -24,7 +24,7 @@ import './_shared.css'
 
 <script>
   import { autoCount, graphemes, truncate } from '@samline/string/vanilla'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('composer', stage => {
     const root = stage.querySelector<HTMLElement>('[data-preview="composer"]')!
@@ -43,5 +43,8 @@ import './_shared.css'
     post.addEventListener('input', update)
     update()
     return controller
+  }, {
+    'Over the limit': root => fill(root, 'textarea', 'Packing for the long trip to Mexico City tomorrow'),
+    'Family emoji': root => fill(root, 'textarea', '👨‍👩‍👧‍👦🇲🇽🏳️‍🌈✈️🎉'),
   })
 </script>

@@ -18,7 +18,7 @@ import './_shared.css'
 
 <script>
   import { closest, search } from '@samline/string/vanilla'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('search', stage => {
     const root = stage.querySelector<HTMLElement>('[data-preview="search"]')!
@@ -42,5 +42,9 @@ import './_shared.css'
     })
     const controller = search(list)
     return controller
+  }, {
+    'Without accents': root => fill(root, 'input', 'cafe'),
+    'Typo': root => fill(root, 'input', 'gren te'),
+    'No results': root => fill(root, 'input', 'zzz'),
   })
 </script>

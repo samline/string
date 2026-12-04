@@ -16,7 +16,7 @@ import './_shared.css'
 
 <script>
   import { closest, contains, highlight } from '@samline/string'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('suggest', stage => {
     const root = stage.querySelector<HTMLElement>('[data-preview="suggest"]')!
@@ -62,5 +62,9 @@ import './_shared.css'
     }
     input.addEventListener('input', update)
     update()
+  }, {
+    'Without accents': root => fill(root, 'input', 'sao tome'),
+    'Typo': root => fill(root, 'input', 'mexco'),
+    'Several matches': root => fill(root, 'input', 'a'),
   })
 </script>

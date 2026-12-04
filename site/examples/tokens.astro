@@ -39,7 +39,7 @@ const rows = [
 
 <script>
   import { autoCopy, autoString } from '@samline/string/vanilla'
-  import { preview } from '../../shared/lib/preview'
+  import { fill, preview } from '../../shared/lib/preview'
 
   preview('tokens', stage => {
     const scope = stage.querySelector<HTMLElement>('[data-preview="tokens"]')!
@@ -47,5 +47,7 @@ const rows = [
       autoString({ scope }),
       autoCopy({ scope }),
     ]
+  }, {
+    'Mixed input': root => fill(root, 'input', 'userID and HTTP2 value'),
   })
 </script>

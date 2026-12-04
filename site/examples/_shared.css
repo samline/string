@@ -69,13 +69,16 @@
 }
 .string-example input.number { max-width: 8rem; }
 .string-example button {
-  padding: 0.5rem 0.875rem;
-  border: 0.0625rem solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-bg-soft);
+  padding: 0.5rem 1.4rem;
+  border: 0.0625rem solid var(--palette-button-border);
+  border-radius: 0.875rem;
+  background: var(--palette-button-surface);
   color: var(--color-text);
   font: inherit;
   cursor: pointer;
+  min-height: 3.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 .string-example table { border-collapse: collapse; }
 .string-example th,
