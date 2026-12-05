@@ -6,7 +6,7 @@ export default [
     tab: 'Slug field',
     title: 'Fill a URL slug from the title',
     description:
-      'Attributes only: the slug follows the title until the user edits it, keeps a typed separator while typing, trims on blur and follows again when emptied. The URL preview follows the slug.',
+      'Type in Title and watch Slug follow it. Attributes only: the slug follows the title until the user edits it, keeps a typed separator while typing, trims on blur and follows again when emptied. The URL preview follows the slug.',
     files: {
       html: `<label for="title">Title</label>
 <input id="title" type="text" value="Café & Bakery: 2026 Guide" />
@@ -54,7 +54,7 @@ show()`,
     tab: 'Unique slugs',
     title: 'Avoid duplicate slugs in any script',
     description:
-      'data-string-transliterate turns Cyrillic, Greek and German umlauts into Latin letters, and data-string-taken picks the first free slug (privet-mir-3) when the field loses focus or follows the title.',
+      'Type in Post title, such as Привет мир. data-string-transliterate turns Cyrillic, Greek and German umlauts into Latin letters, and data-string-taken picks the first free slug (privet-mir-3) when the field loses focus or follows the title.',
     files: {
       html: `<label for="post-title">Post title</label>
 <input id="post-title" type="text" value="Привет, мир" />
@@ -85,7 +85,7 @@ string()`,
     tab: 'Naming',
     title: 'One name in every convention',
     description:
-      'Type a name once, such as Piñata banner (accents and all), and read it as a CSS name, a JavaScript variable, an environment variable, a component and a translation key, each ready to copy. Attributes only: every code element follows the field with its own data-string conversion, and every button copies that version.',
+      'Type in Name, such as Piñata banner (accents and all), then press a Copy button. The name appears as a CSS name, a JavaScript variable, an environment variable, a component and a translation key, each ready to copy. Attributes only: every code element follows the field with its own data-string conversion, and every button copies that version.',
     files: {
       html: `<label for="token">Name</label>
 <input id="token" type="text" value="Primary button hover" />
@@ -121,6 +121,7 @@ input { width: 100%; max-width: 28rem; padding: 0.5rem; font: inherit; }
 .names { display: grid; gap: 0.5rem; margin: 1rem 0 0; }
 .names div { display: grid; grid-template-columns: 11rem 1fr auto; gap: 0.75rem; align-items: center; }
 .names dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 30rem) { .names div { grid-template-columns: 1fr auto; } .names dt { grid-column: 1 / -1; } }
 [data-string-copy] { display: inline-grid; justify-items: center; }
 [data-string-copy] > span,
 [data-string-copy]::after { grid-area: 1 / 1; }
@@ -149,7 +150,7 @@ document.addEventListener('string:copy', event => {
     tab: 'Profile',
     title: 'Avatars, fitted file names, counters and copy',
     description:
-      'data-string-color gives each name a stable color, data-string-fit cuts the file name in the middle to fit its box, data-string-count shows the characters left and data-string-copy copies the name as a slug.',
+      'Type in Display name, edit Bio and press Copy as handle. data-string-color gives each name a stable color, data-string-fit cuts the file name in the middle to fit its box, data-string-count shows the characters left and data-string-copy copies the name as a slug.',
     files: {
       html: `<div class="profile">
   <span class="avatar" data-string="initials" data-string-color>Ana María López</span>
@@ -233,7 +234,7 @@ console.log('Converted', document.querySelectorAll('[data-string-state]').length
     tab: 'Search',
     title: 'Filter a list ignoring accents',
     description:
-      'data-string-search filters the list as the user types: cafe finds Café, matches are wrapped in mark, and the empty message shows when nothing matches. closest() suggests the nearest drink for a typo.',
+      'Type in Search drinks, such as cafe. data-string-search filters the list as the user types: cafe finds Café, matches are wrapped in mark, and the empty message shows when nothing matches. closest() suggests the nearest drink for a typo.',
     files: {
       html: `<label for="q">Search drinks</label>
 <input id="q" type="search" autocomplete="off" />
@@ -282,7 +283,7 @@ search()`,
     tab: 'Suggestions',
     title: 'Suggestions that forgive accents and typos',
     description:
-      'Type reunion, cote or turk: contains matches names without caring about accents or case, and highlight returns the matching pieces of the original name, marked here without innerHTML. Type a typo such as curacoa and closest suggests the nearest country.',
+      'Type in Country, such as reunion, cote or turk: contains matches names without caring about accents or case, and highlight returns the matching pieces of the original name, marked here without innerHTML. Type a typo such as curacoa and closest suggests the nearest country.',
     files: {
       html: `<label for="country">Country</label>
 <input id="country" type="search" autocomplete="off" aria-describedby="country-status" />
@@ -365,7 +366,7 @@ update()`,
     tab: 'Sorting',
     title: 'Sort names the way people read them',
     description:
-      'The same file names sorted twice. Plain sort() puts capitals first, accented names last and report 10 before report 2; compareNatural reads numbers as numbers and ignores case and accents. Add a name such as report 3.pdf to see where each one puts it.',
+      'Type a name such as report 3.pdf in Add a file and press Add. The same file names sorted twice. Plain sort() puts capitals first, accented names last and report 10 before report 2; compareNatural reads numbers as numbers and ignores case and accents. Each list shows where it puts the new name.',
     files: {
       html: `<form id="add-file">
   <label for="file-name">Add a file</label>
@@ -434,7 +435,7 @@ update()`,
     tab: 'By name',
     title: 'Choose the conversion at run time',
     description:
-      'convert() takes the conversion by name, so it can come from a setting, a CMS field or a menu, and data-string accepts the same names. Pick any of the 18 names in CONVERSIONS, or edit the text; isConversion() checks a saved name before it is used.',
+      'Choose a name in Conversion and edit Text. convert() takes the conversion by name, so it can come from a setting, a CMS field or a menu, and data-string accepts the same names. CONVERSIONS has 18 names; isConversion() checks a saved name before it is used.',
     files: {
       html: `<label for="phrase">Text</label>
 <input id="phrase" type="text" value="Crème brûlée: quick recipe" />
@@ -484,7 +485,7 @@ update()`,
     tab: 'Emoji-safe',
     title: 'Count and cut the characters people see',
     description:
-      'JavaScript’s length counts UTF-16 units, so 👨‍👩‍👧 counts as 8 and slice() can cut it in half. graphemes, the counter and truncate count the characters people see instead. Add or remove emoji and compare the two counts and the two cuts.',
+      'Type or paste emoji in Post. JavaScript’s length counts UTF-16 units, so 👨‍👩‍👧 counts as 8 and slice() can cut it in half. graphemes, the counter and truncate count the characters people see instead. Compare the two counts and the two cuts.',
     files: {
       html: `<label for="post">Post</label>
 <textarea id="post" rows="3">Packing! 👨‍👩‍👧 🇲🇽 ✈️</textarea>
@@ -539,7 +540,7 @@ update()`,
     tab: 'Plurals',
     title: 'Plurals and ordinals in any language',
     description:
-      'Change the number and every row picks its own form with Intl.PluralRules: English has two, Polish and Russian also use few and many (2 pliki, 5 plików, 22 pliki), Spanish shows its zero text for 0, and ordinals pick st, nd, rd or th.',
+      'Change Number and every row picks its own form with Intl.PluralRules: English has two, Polish and Russian also use few and many (2 pliki, 5 plików, 22 pliki), Spanish shows its zero text for 0, and ordinals pick st, nd, rd or th.',
     files: {
       html: `<label for="amount">Number</label>
 <input id="amount" type="number" min="0" max="200" value="2" />
