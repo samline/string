@@ -6,6 +6,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Read HTML excerpts in one forward pass and discard unfinished comments and raw element bodies.
 - Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
 
 ## [2.1.0] - 2026-11-27

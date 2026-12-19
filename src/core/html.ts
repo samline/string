@@ -43,7 +43,8 @@ export const unescapeHtml = (input: string): string =>
   })
 
 const BLOCK =
-  /<\/?(?:p|div|br|li|ul|ol|h[1-6]|tr|td|th|table|section|article|header|footer|blockquote|pre|hr)\b[^>]*>/gi
+  /^<\/?(?:p|div|br|li|ul|ol|h[1-6]|tr|td|th|table|section|article|header|footer|blockquote|pre|hr)\b/i
+const RAW = /^<(script|style|template|noscript)(?=[\t\n\f\r />])/i
 
 /**
  * Plain text from HTML, for excerpts, meta descriptions and search indexes:
@@ -53,13 +54,41 @@ const BLOCK =
  * The result is text: insert it with `textContent`. It is not an HTML
  * sanitizer.
  */
-export const stripTags = (input: string): string =>
-  unescapeHtml(
-    String(input ?? '')
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1\s*>/gi, '')
-      .replace(BLOCK, ' ')
-      .replace(/<[^>]*>/g, '')
-  )
+export const stripTags = (input: string): string => {
+  const source = String(input ?? '')
+  let text = ''
+  let cursor = 0
+  while (cursor < source.length) {
+    const start = source.indexOf('<', cursor)
+    if (start < 0) break
+    text += source.slice(cursor, start)
+    if (source.startsWith('<!--', start)) {
+      const end = source.indexOf('-->', start + 4)
+      if (end < 0) return unescapeHtml(text).replace(/\s+/g, ' ').trim()
+      cursor = end + 3
+      continue
+    }
+    if (!/^<(?:[!?]|\/?[a-z])/i.test(source.slice(start, start + 3))) {
+      text += '<'
+      cursor = start + 1
+      continue
+    }
+    const end = source.indexOf('>', start + 1)
+    if (end < 0) {
+      cursor = start
+      break
+    }
+    cursor = end + 1
+    const tag = source.slice(start, cursor)
+    if (BLOCK.test(tag)) text += ' '
+    const raw = RAW.exec(tag)
+    if (raw) {
+      const close = new RegExp('</' + raw[1] + '\\s*>', 'gi')
+      close.lastIndex = cursor
+      cursor = close.test(source) ? close.lastIndex : source.length
+    }
+  }
+  return unescapeHtml(text + source.slice(cursor))
     .replace(/\s+/g, ' ')
     .trim()
+}
