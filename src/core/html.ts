@@ -27,7 +27,7 @@ const NAMED: Record<string, string> = {
 }
 
 const fromCodePoint = (code: number, entity: string) =>
-  Number.isInteger(code) && code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)
+  code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)
     ? String.fromCodePoint(code)
     : entity
 
@@ -38,8 +38,8 @@ const fromCodePoint = (code: number, entity: string) =>
 export const unescapeHtml = (input: string): string =>
   String(input ?? '').replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, body: string) => {
     if (body[0] !== '#') return NAMED[body.toLowerCase()] ?? entity
-    const hex = body[1] === 'x' || body[1] === 'X'
-    return fromCodePoint(parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10), entity)
+    // The pattern accepts only digits or x-prefixed hexadecimal digits.
+    return fromCodePoint(Number('0' + body.slice(1)), entity)
   })
 
 const BLOCK =
@@ -57,20 +57,17 @@ const RAW = /^<(script|style|template|noscript)(?=[\t\n\f\r />])/i
 export const stripTags = (input: string): string => {
   const source = String(input ?? '')
   let text = ''
+  const opening = /<(?:[!?]|\/?[a-z])/gi
   let cursor = 0
   while (cursor < source.length) {
-    const start = source.indexOf('<', cursor)
-    if (start < 0) break
+    opening.lastIndex = cursor
+    const match = opening.exec(source)
+    if (!match) break
+    const start = match.index
     text += source.slice(cursor, start)
     if (source.startsWith('<!--', start)) {
       const end = source.indexOf('-->', start + 4)
-      if (end < 0) return unescapeHtml(text).replace(/\s+/g, ' ').trim()
-      cursor = end + 3
-      continue
-    }
-    if (!/^<(?:[!?]|\/?[a-z])/i.test(source.slice(start, start + 3))) {
-      text += '<'
-      cursor = start + 1
+      cursor = end < 0 ? source.length : end + 3
       continue
     }
     const end = source.indexOf('>', start + 1)
