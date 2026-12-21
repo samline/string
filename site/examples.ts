@@ -1,3 +1,4 @@
+import { exampleSelect } from '../shared/lib/example-select'
 // Copyable files load the published browser bundle (window.Strings);
 // the previews in examples/*.astro import the package itself.
 export default [
@@ -444,6 +445,7 @@ update()`,
 <p>Result: <output id="result" for="phrase conversion"></output></p>`,
       css: `label { display: block; margin-top: 0.75rem; font-weight: 600; }
 input, select { width: 100%; max-width: 28rem; padding: 0.5rem; font: inherit; }
+${exampleSelect('#conversion')}
 output { font-family: ui-monospace, monospace; }`,
       js: `const { CONVERSIONS, convert, isConversion } = window.Strings
 const input = document.querySelector('#phrase')
