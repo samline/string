@@ -123,7 +123,7 @@ input { width: 100%; max-width: 28rem; padding: 0.5rem; font: inherit; }
 .names div { display: grid; grid-template-columns: 11rem 1fr auto; gap: 0.75rem; align-items: center; }
 .names dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 30rem) { .names div { grid-template-columns: 1fr auto; } .names dt { grid-column: 1 / -1; } }
-[data-string-copy] { display: inline-grid; justify-items: center; }
+[data-string-copy] { display: inline-grid; place-items: center; }
 [data-string-copy] > span,
 [data-string-copy]::after { grid-area: 1 / 1; }
 [data-string-copy]::after { content: 'Copied'; visibility: hidden; }
@@ -170,7 +170,7 @@ label { display: block; margin-top: 0.75rem; font-weight: 600; }
 textarea, input { width: 100%; max-width: 28rem; padding: 0.5rem; font: inherit; }
 [data-string-count-state='near'] { color: #b45309; }
 [data-string-count-state='over'] { color: #b91c1c; }
-[data-string-copy] { display: inline-grid; justify-items: center; }
+[data-string-copy] { display: inline-grid; place-items: center; }
 [data-string-copy] > span,
 [data-string-copy]::after { grid-area: 1 / 1; }
 [data-string-copy]::after { content: 'Copied'; visibility: hidden; }
