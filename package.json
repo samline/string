@@ -1,6 +1,6 @@
 {
   "name": "@samline/string",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Case conversion, slugify, accents, truncate and initials built on one Unicode-aware word splitter, for vanilla JavaScript, TypeScript and plain HTML.",
   "keywords": [
     "string",
@@ -103,7 +103,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@samline/internal": "^1.1.0",
+    "@samline/internal": "^1.1.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.0.1",
     "axe-core": "^4.14.0",

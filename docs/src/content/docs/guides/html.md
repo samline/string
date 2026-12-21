@@ -194,7 +194,7 @@ The classic script starts every `[data-string]`, `[data-string-search]`, `[data-
 ```html
 <script
   data-manual
-  src="https://cdn.jsdelivr.net/npm/@samline/string@2.1.0/dist/browser/string.global.js"
+  src="https://cdn.jsdelivr.net/npm/@samline/string@2.1.1/dist/browser/string.global.js"
 ></script>
 <script>
   Strings.auto({ locale: 'es', count: { near: 5 }, copy: { reset: 1000 } })
