@@ -1,12 +1,12 @@
 ---
+import Select from '../../shared/components/Select.astro'
 import './_shared.css'
 ---
 
 <div class="preview string-example" data-preview="convert">
   <label for="preview-phrase">Text</label>
   <input id="preview-phrase" type="text" value="Crème brûlée: quick recipe" />
-  <label for="preview-conversion">Conversion</label>
-  <select id="preview-conversion"></select>
+  <Select id="preview-conversion" label="Conversion" options={[]} />
   <p>Result: <output for="preview-phrase preview-conversion"></output></p>
 </div>
 
