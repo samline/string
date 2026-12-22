@@ -1,4 +1,14 @@
 import { exampleSelect } from '../shared/lib/example-select'
+const copyStyles = `[data-string-copy] { display: inline-grid; place-items: center; }
+[data-string-copy] > span,
+[data-string-copy]::before,
+[data-string-copy]::after { grid-area: 1 / 1; }
+[data-string-copy]::before { content: 'Copy failed'; visibility: hidden; }
+[data-string-copy]::after { content: 'Copied'; visibility: hidden; }
+[data-string-copy-state] > span { visibility: hidden; }
+[data-string-copy-state='copied']::after,
+[data-string-copy-state='error']::before { visibility: visible; }`
+
 // Copyable files load the published browser bundle (window.Strings);
 // the previews in examples/*.astro import the package itself.
 export default [
@@ -123,14 +133,7 @@ input { width: 100%; max-width: 28rem; padding: 0.5rem; font: inherit; }
 .names div { display: grid; grid-template-columns: 11rem 1fr auto; gap: 0.75rem; align-items: center; }
 .names dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 30rem) { .names div { grid-template-columns: 1fr auto; } .names dt { grid-column: 1 / -1; } }
-[data-string-copy] { display: inline-grid; place-items: center; }
-[data-string-copy] > span,
-[data-string-copy]::after { grid-area: 1 / 1; }
-[data-string-copy]::after { content: 'Copied'; visibility: hidden; }
-[data-string-copy-state='copied'] > span { visibility: hidden; }
-[data-string-copy-state='copied']::after { visibility: visible; }
-[data-string-copy-state='error'] > span { visibility: hidden; }
-[data-string-copy-state='error']::after { content: 'Copy failed'; visibility: visible; }`,
+${copyStyles}`,
       js: `// Nothing to call: the browser bundle starts every data-string-* attribute.
 // Each <code> follows #token with its own conversion and each button copies it.
 document.addEventListener('string:copy', event => {
@@ -170,14 +173,7 @@ label { display: block; margin-top: 0.75rem; font-weight: 600; }
 textarea, input { width: 100%; max-width: 28rem; padding: 0.5rem; font: inherit; }
 [data-string-count-state='near'] { color: #b45309; }
 [data-string-count-state='over'] { color: #b91c1c; }
-[data-string-copy] { display: inline-grid; place-items: center; }
-[data-string-copy] > span,
-[data-string-copy]::after { grid-area: 1 / 1; }
-[data-string-copy]::after { content: 'Copied'; visibility: hidden; }
-[data-string-copy-state='copied'] > span { visibility: hidden; }
-[data-string-copy-state='copied']::after { visibility: visible; }
-[data-string-copy-state='error'] > span { visibility: hidden; }
-[data-string-copy-state='error']::after { content: 'Copy failed'; visibility: visible; }`,
+${copyStyles}`,
       js: `// The browser bundle starts every data-string-* element on load: the avatar gets
 // a stable --string-color, the file name fits its box, the counter follows the bio
 // and the button copies the name as a slug.

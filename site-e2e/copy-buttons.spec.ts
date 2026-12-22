@@ -25,9 +25,9 @@ for (const width of [360, 1280]) {
     await first.click()
     await expect(first).toHaveAttribute('data-string-copy-state', 'copied')
     expect(await lastCopied(page)).toBe('primary-button-hover')
-    await expect(first.locator('span')).toBeHidden()
+    await expect(first.locator(':scope > span')).toBeHidden()
     expect(await first.evaluate(el => getComputedStyle(el, '::after').visibility)).toBe('visible')
     expect((await first.boundingBox())!.width).toBe(before!.width)
-    await expect(first.locator('span')).toBeVisible()
+    await expect(first.locator(':scope > span')).toBeVisible()
   })
 }

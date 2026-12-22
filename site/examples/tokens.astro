@@ -1,4 +1,5 @@
 ---
+import CopyLabel from '../../shared/components/CopyLabel.astro'
 import './_shared.css'
 
 const rows = [
@@ -28,7 +29,7 @@ const rows = [
               data-string-copy-as={to}
               aria-label={`Copy the ${label.toLowerCase()}`}
             >
-              <span>Copy</span>
+              <CopyLabel label="Copy" success="Copied" fallback="Copy failed" />
             </button>
           </dd>
         </div>
